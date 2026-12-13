@@ -1,5 +1,5 @@
 <!-- path-sync copy -n hunterhogan -->
-# Z0Z_ Extensions for Visual Studio Code
+# Hunter Makes VS Code
 
 A collection of idiosyncratic tools for VS Code.
 

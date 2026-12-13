@@ -1,7 +1,7 @@
 const assert = require('assert');
 const vscode = require('vscode');
 
-const command = 'z0z_-extensions-for-visual-studio-code.promoteDiagnosticSuppressions';
+const command = 'hunter-makes-vs-code.promoteDiagnosticSuppressions';
 
 async function openPython(text, selections) {
     const document = await vscode.workspace.openTextDocument({ language: 'python', content: text });
@@ -12,7 +12,7 @@ async function openPython(text, selections) {
 
 suite('Move Python Suppressions to File Level', () => {
     suiteSetup(async () => {
-        await vscode.extensions.getExtension('hunterhogan.z0z_-extensions-for-visual-studio-code').activate();
+        await vscode.extensions.getExtension('hunterhogan.hunter-makes-vs-code').activate();
     });
 
     teardown(async () => {

@@ -1,4 +1,4 @@
-# Copilot Instructions for Z0Z_ VS Code Extension
+# Copilot Instructions for Hunter Makes VS Code
 
 ## Project Overview
 This is a VS Code extension that provides utility commands for developers, specifically focused on Git workflow enhancements, UI productivity tools, and lexical formatting utilities. The extension follows a minimal, single-file architecture with straightforward command registration patterns.
@@ -11,11 +11,11 @@ This is a VS Code extension that provides utility commands for developers, speci
 - **`keybindings.json`**: Default keybinding configurations (not automatically applied)
 
 ### Command Pattern
-Commands follow the naming convention `z0z_-extensions-for-visual-studio-code.{commandName}` and are registered in both `package.json` contributions and `extension.js` activate function.
+Commands follow the naming convention `hunter-makes-vs-code.{commandName}` and are registered in both `package.json` contributions and `extension.js` activate function.
 
 Example command registration:
 ```javascript
-let disposable = vscode.commands.registerCommand('z0z_-extensions-for-visual-studio-code.addToExclude', async (uri) => {
+let disposable = vscode.commands.registerCommand('hunter-makes-vs-code.addToExclude', async (uri) => {
     // Command implementation
 });
 context.subscriptions.push(disposable);
@@ -51,7 +51,7 @@ Commands are exposed through VS Code's context menu system:
 ```json
 "menus": {
     "scm/resourceState/context": [{
-        "command": "z0z_-extensions-for-visual-studio-code.addToExclude",
+        "command": "hunter-makes-vs-code.addToExclude",
         "when": "scmProvider == git",
         "group": "1_modification@4"
     }]

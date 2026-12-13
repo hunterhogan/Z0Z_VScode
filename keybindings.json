@@ -1,7 +1,7 @@
 [
     {
         "key": "ctrl+shift+m",
-        "command": "z0z_-extensions-for-visual-studio-code.toggleProblemsVisibility",
+        "command": "hunter-makes-vs-code.toggleProblemsVisibility",
         "when": "editorTextFocus"
     },
     {
@@ -10,7 +10,7 @@
     },
     {
         "key": "ctrl+shift+c",
-        "command": "z0z_-extensions-for-visual-studio-code.reformatTrailingCommasToLeadingCommas",
+        "command": "hunter-makes-vs-code.reformatTrailingCommasToLeadingCommas",
         "when": "editorHasSelection"
     }
 ]
