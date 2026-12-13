@@ -1,35 +1,26 @@
-const glob = require('glob');
+const { glob } = require('glob');
 const Mocha = require('mocha');
 const path = require('path');
 
-function run() {
+async function run() {
     const mocha = new Mocha({
         ui: 'tdd',
         color: true
     });
 
     const testsRoot = path.resolve(__dirname, '.');
+    const files = await glob('**/**.test.js', { cwd: testsRoot });
 
-    return new Promise((c, e) => {
-        glob('**/**.test.js', { cwd: testsRoot }, (err, files) => {
-            if (err) {
-                return e(err);
-            }
+    // Add files to the test suite
+    files.forEach(f => mocha.addFile(path.resolve(testsRoot, f)));
 
-            // Add files to the test suite
-            files.forEach(f => mocha.addFile(path.resolve(testsRoot, f)));
-
-            try {
-                // Run the mocha test
-                mocha.run(failures => {
-                    if (failures > 0) {
-                        e(new Error(`${failures} tests failed.`));
-                    } else {
-                        c();
-                    }
-                });
-            } catch (err) {
-                e(err);
+    // Run the mocha test
+    await new Promise((resolve, reject) => {
+        mocha.run(failures => {
+            if (failures > 0) {
+                reject(new Error(`${failures} tests failed.`));
+            } else {
+                resolve();
             }
         });
     });

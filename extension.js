@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 
 function activate(context) {
-    let disposable = vscode.commands.registerCommand('z0z_-extensions-for-visual-studio-code.addToExclude', async (uri) => {
+    let disposable = vscode.commands.registerCommand('hunter-makes-vs-code.addToExclude', async (uri) => {
         if (!uri || !uri.resourceUri) {
             return;
         }
@@ -28,13 +28,13 @@ function activate(context) {
         }
     });
 
-    let toggleProblemsVisibility = vscode.commands.registerCommand('z0z_-extensions-for-visual-studio-code.toggleProblemsVisibility', async () => {
+    let toggleProblemsVisibility = vscode.commands.registerCommand('hunter-makes-vs-code.toggleProblemsVisibility', async () => {
         const config = vscode.workspace.getConfiguration('problems');
         const currentVisibility = config.get('visibility');
         await config.update('visibility', !currentVisibility, true);
     });
 
-    let reformatLeadingCommas = vscode.commands.registerCommand('z0z_-extensions-for-visual-studio-code.reformatTrailingCommasToLeadingCommas', async () => {
+    let reformatLeadingCommas = vscode.commands.registerCommand('hunter-makes-vs-code.reformatTrailingCommasToLeadingCommas', async () => {
         const editor = vscode.window.activeTextEditor;
         if (!editor) {
             return;
@@ -57,7 +57,7 @@ function activate(context) {
         });
     });
 
-    let normalizeHashCommentMarkers = vscode.commands.registerCommand('z0z_-extensions-for-visual-studio-code.normalizeHashCommentMarkers', async () => {
+    let normalizeHashCommentMarkers = vscode.commands.registerCommand('hunter-makes-vs-code.normalizeHashCommentMarkers', async () => {
         const editor = vscode.window.activeTextEditor;
         if (!editor) {
             return;
@@ -105,7 +105,7 @@ function activate(context) {
     context.subscriptions.push(reformatLeadingCommas);
     context.subscriptions.push(normalizeHashCommentMarkers);
     context.subscriptions.push(vscode.commands.registerCommand(
-        'z0z_-extensions-for-visual-studio-code.promoteDiagnosticSuppressions',
+        'hunter-makes-vs-code.promoteDiagnosticSuppressions',
         promoteDiagnosticSuppressions
     ));
 }

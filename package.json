@@ -1,6 +1,6 @@
 {
-    "name": "z0z_-extensions-for-visual-studio-code",
-    "displayName": "Z0Z_ Extensions for Visual Studio Code",
+    "name": "hunter-makes-vs-code",
+    "displayName": "Hunter Makes VS Code",
     "description": "code harder",
     "version": "0.0.4",
     "publisher": "hunterhogan",
@@ -24,33 +24,33 @@
     ],
     "repository": {
         "type": "git",
-        "url": "https://github.com/hunterhogan/Z0Z_VScode.git"
+        "url": "https://github.com/hunterhogan/hunterMakesVSCode.git"
     },
     "bugs": {
-        "url": "https://github.com/hunterhogan/Z0Z_VScode/issues"
+        "url": "https://github.com/hunterhogan/hunterMakesVSCode/issues"
     },
-    "homepage": "https://github.com/hunterhogan/Z0Z_VScode",
+    "homepage": "https://github.com/hunterhogan/hunterMakesVSCode",
     "main": "./extension.js",
     "contributes": {
         "commands": [
             {
-                "command": "z0z_-extensions-for-visual-studio-code.addToExclude",
+                "command": "hunter-makes-vs-code.addToExclude",
                 "title": "Add to .git/info/exclude"
             },
             {
-                "command": "z0z_-extensions-for-visual-studio-code.toggleProblemsVisibility",
+                "command": "hunter-makes-vs-code.toggleProblemsVisibility",
                 "title": "Toggle Problems Visibility"
             },
             {
-                "command": "z0z_-extensions-for-visual-studio-code.reformatTrailingCommasToLeadingCommas",
+                "command": "hunter-makes-vs-code.reformatTrailingCommasToLeadingCommas",
                 "title": "Reformat trailing → leading commas"
             },
             {
-                "command": "z0z_-extensions-for-visual-studio-code.normalizeHashCommentMarkers",
+                "command": "hunter-makes-vs-code.normalizeHashCommentMarkers",
                 "title": "Normalize Hash Comment Markers"
             },
             {
-                "command": "z0z_-extensions-for-visual-studio-code.promoteDiagnosticSuppressions",
+                "command": "hunter-makes-vs-code.promoteDiagnosticSuppressions",
                 "title": "Move Python Suppressions to File Level",
                 "enablement": "editorLangId == python"
             }
@@ -58,7 +58,7 @@
         "menus": {
             "scm/resourceState/context": [
                 {
-                    "command": "z0z_-extensions-for-visual-studio-code.addToExclude",
+                    "command": "hunter-makes-vs-code.addToExclude",
                     "when": "scmProvider == git",
                     "group": "1_modification@4"
                 }
@@ -74,18 +74,18 @@
         "publish": "vsce publish"
     },
     "devDependencies": {
-        "@types/glob": "^8.1.0",
         "@types/mocha": "^10.0.1",
         "@types/node": "20.2.5",
         "@types/vscode": "^1.75.0",
-        "@vscode/test-electron": "^2.3.8",
-        "@vscode/vsce": "^3.9.2",
-        "eslint": "^8.56.0",
-        "glob": "^14.0.7",
-        "mocha": "^11.3.0"    },
+        "@vscode/test-electron": "^3.1.0",
+        "@vscode/vsce": "^4.1.1",
+        "eslint": "^10.17.0",
+        "glob": "^15.0.3",
+        "globals": "^17.15.0",
+        "mocha": "^12.0.3"
+    },
     "overrides": {
-        "undici": "^6.29.1",
-        "qs": "^6.16.1",
-        "serialize-javascript": "^7.1.3"
+        "minimatch": "^11.0.13",
+        "glob": "$glob"
     }
 }

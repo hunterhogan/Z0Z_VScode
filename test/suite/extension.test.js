@@ -4,12 +4,12 @@ const assert = require('assert');
 suite('Extension Test Suite', () => {
     vscode.window.showInformationMessage('Starting tests.');    test('Command registration', async () => {
         // give the extension time to activate
-        await vscode.extensions.getExtension('hunterhogan.z0z_-extensions-for-visual-studio-code')?.activate();
+        await vscode.extensions.getExtension('hunterhogan.hunter-makes-vs-code')?.activate();
         const commands = await vscode.commands.getCommands();
-        assert.ok(commands.includes('z0z_-extensions-for-visual-studio-code.addToExclude'));
-        assert.ok(commands.includes('z0z_-extensions-for-visual-studio-code.toggleProblemsVisibility'));
-        assert.ok(commands.includes('z0z_-extensions-for-visual-studio-code.reformatTrailingCommasToLeadingCommas'));
-        assert.ok(commands.includes('z0z_-extensions-for-visual-studio-code.normalizeHashCommentMarkers'));
+        assert.ok(commands.includes('hunter-makes-vs-code.addToExclude'));
+        assert.ok(commands.includes('hunter-makes-vs-code.toggleProblemsVisibility'));
+        assert.ok(commands.includes('hunter-makes-vs-code.reformatTrailingCommasToLeadingCommas'));
+        assert.ok(commands.includes('hunter-makes-vs-code.normalizeHashCommentMarkers'));
     });
 
     test('Normalize Hash Comment Markers', async () => {
@@ -47,13 +47,13 @@ suite('Extension Test Suite', () => {
         const editor = await vscode.window.showTextDocument(document);
 
         // Execute fallback (whole document since selections are empty by default: 0,0 to 0,0)
-        await vscode.commands.executeCommand('z0z_-extensions-for-visual-studio-code.normalizeHashCommentMarkers');
+        await vscode.commands.executeCommand('hunter-makes-vs-code.normalizeHashCommentMarkers');
 
         // Check fallback result
         assert.strictEqual(document.getText().replace(/\r\n/g, '\n'), expectedText.replace(/\r\n/g, '\n'), 'Whole document normalization failed');
 
         // Check idempotence
-        await vscode.commands.executeCommand('z0z_-extensions-for-visual-studio-code.normalizeHashCommentMarkers');
+        await vscode.commands.executeCommand('hunter-makes-vs-code.normalizeHashCommentMarkers');
         assert.strictEqual(document.getText().replace(/\r\n/g, '\n'), expectedText.replace(/\r\n/g, '\n'), 'Command is not idempotent');
 
         // Check one-step Undo
@@ -66,7 +66,7 @@ suite('Extension Test Suite', () => {
             new vscode.Selection(2, 0, 3, 5)    // selects part of line 2 and 3
         ];
         
-        await vscode.commands.executeCommand('z0z_-extensions-for-visual-studio-code.normalizeHashCommentMarkers');
+        await vscode.commands.executeCommand('hunter-makes-vs-code.normalizeHashCommentMarkers');
         
         const partialExpectedLines = text.split('\n');
         partialExpectedLines[1] = '#===== Section';
